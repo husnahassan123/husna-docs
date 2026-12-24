@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的文档 · Husna Docs</title>
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8822a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<aside id="side">
+  <div class="brand">✍️ 我的文档 <span>Husna Docs</span></div>
+
+  <div class="newrow">
+    <button id="newDoc" class="primary" title="New blank document">＋ 新建</button>
+    <select id="tpl" title="New from a template">
+      <option value="">模板 Template…</option>
+      <option value="essay">作文 Essay (400字)</option>
+      <option value="notes">课堂笔记 Class notes</option>
+      <option value="homework">作业 Homework</option>
+      <option value="cards">词卡表 Card list</option>
+    </select>
+  </div>
+
+  <div class="tabs">
+    <button data-tab="docs" class="on">文档 Docs</button>
+    <button data-tab="files">文件夹 Folder</button>
+  </div>
+  <input id="search" type="search" placeholder="搜索 Search…">
+
+  <div id="docList" class="list"></div>
+
+  <div id="filePane" class="list" hidden>
+    <div id="dirBar">
+      <button id="pickDir">📁 选择文件夹 Choose folder</button>
+      <p class="hint">Pick your vault (or 本二) once. Your .md notes appear here, and 💾 saves back into the same file (.md stays .md, Word stays Word).</p>
+    </div>
+    <div id="files"></div>
+  </div>
+
+  <div class="sidefoot">Saved on this computer · works offline</div>
+</aside>
+
+<main>
+  <header id="bar">
+    <div class="tools">
+      <button class="ico" id="toggleSide" title="Show/hide sidebar">☰</button>
+      <select id="blockFmt" title="Paragraph style">
+        <option value="p">正文 Text</option>
+        <option value="h1">标题 1</option>
+        <option value="h2">标题 2</option>
+        <option value="h3">标题 3</option>
+        <option value="blockquote">引用 Quote</option>
+        <option value="pre">代码 Code</option>
+      </select>
+      <span class="sep"></span>
+      <button class="ico" data-cmd="bold" title="Bold (⌘B)"><b>B</b></button>
+      <button class="ico" data-cmd="italic" title="Italic (⌘I)"><i>I</i></button>
+      <button class="ico" data-cmd="underline" title="Underline (⌘U)"><u>U</u></button>
+      <button class="ico" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <button class="ico" data-cmd="highlight" title="Highlight (⌘⇧H)">🖍</button>
+      <span class="sep"></span>
+      <button class="ico" data-cmd="insertUnorderedList" title="Bullet list">•≡</button>
+      <button class="ico" data-cmd="insertOrderedList" title="Numbered list">1.</button>
+      <button class="ico" data-cmd="checklist" title="Checklist">☑</button>
+      <button class="ico" data-cmd="outdent" title="Outdent (⇧Tab)">⇤</button>
+      <button class="ico" data-cmd="indent" title="Indent (Tab)">⇥</button>
+      <span class="sep"></span>
+      <button class="ico" data-cmd="table" title="Insert table">⊞</button>
+      <button class="ico" data-cmd="insertHorizontalRule" title="Divider line">―</button>
+      <button class="ico" data-cmd="link" title="Link (⌘K)">🔗</button>
+      <button class="ico" data-cmd="removeFormat" title="Clear formatting">⌫</button>
+      <span class="sep"></span>
+      <button class="ico" data-cmd="undo" title="Undo (⌘Z)">↶</button>
+      <button class="ico" data-cmd="redo" title="Redo (⌘⇧Z)">↷</button>
+      <span class="sep"></span>
+      <button class="ico on" id="pyToggle" title="Pinyin pop-up when you select Chinese">拼</button>
+    </div>
+    <div class="tools right">
+      <button id="openBtn" title="Open a .md / .txt / .docx file">📂 打开</button>
+      <button id="saveBtn" title="Save as a Word file (⌘S)">💾 保存</button>
+      <div class="menu">
+        <button id="exportBtn">⬇ 导出 ▾</button>
+        <div class="menu-list" hidden>
+          <button data-export="docx">Word (.docx)</button>
+          <button data-export="pdf">PDF (print)</button>
+          <button data-export="md">Markdown (.md)</button>
+          <button data-export="txt">Plain text (.txt)</button>
+        </div>
+      </div>
+      <button class="ico" id="histBtn" title="Version history">🕘</button>
+      <button class="ico" id="themeBtn" title="Light / dark">◐</button>
+    </div>
+  </header>
+
+  <div id="tableBar" hidden>
+    表格 Table:
+    <button data-tbl="rowAfter">＋ 行 row</button>
+    <button data-tbl="colAfter">＋ 列 column</button>
+    <button data-tbl="delRow">－ 行</button>
+    <button data-tbl="delCol">－ 列</button>
+    <button data-tbl="delTable" class="danger">删除表格 delete</button>
+  </div>
+
+  <div id="scroller">
+    <article id="page" contenteditable="true" spellcheck="false"></article>
+  </div>
+
+  <footer id="status">
+    <span id="counts"></span>
+    <button id="goalBtn" class="link" title="Set a character goal for this document"></button>
+    <span class="grow"></span>
+    <span id="fileState"></span>
+    <span id="saveState"></span>
+  </footer>
+</main>
+
+<div id="bubble" hidden></div>
+<div id="toast" hidden></div>
+<dialog id="dlg"></dialog>
+<input id="fileInput" type="file" accept=".md,.markdown,.txt,.html,.htm,.docx" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
